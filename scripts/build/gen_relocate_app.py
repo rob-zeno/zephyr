@@ -167,7 +167,24 @@ LINKER_SECTION_SEQ_MPU = """
 #if {align_size}
                 . = ALIGN({align_size});
 #else
-                MPU_ALIGN(__{mem}_{kind}_reloc_size);
+                /* MPU_ALIGN(__{mem}_{kind}_reloc_size); */
+                /*
+                 * ZENO: pad this section to an MPU-compatible size.
+                 *
+                 * The relocated section becomes its own MPU region (this is what
+                 * makes code in RAM executable).  On ARMv7-M, a region's size must
+                 * be a power of two and its base aligned to that size, so
+                 * MPU_ALIGN() rounds the end of the section up to suit.
+                 *
+                 * Upstream passed __<mem>_<kind>_reloc_size here.  That symbol is
+                 * only assigned after the section closes, and it includes the
+                 * padding being calculated, so the argument depends on its own
+                 * result and can over-pad.  Use the number of bytes placed so far.
+                 *
+                 * Assumes the section start is already aligned to the rounded size
+                 * (true when it is first in its memory region).
+                 */
+                MPU_ALIGN(. - __{mem}_{kind}_reloc_start);
 #endif
                 __{mem}_{kind}_reloc_end = .;
 	}} {load_address}
