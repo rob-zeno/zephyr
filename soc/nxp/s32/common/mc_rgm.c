@@ -100,7 +100,8 @@ static int mc_rgm_init(const struct device *dev)
 	 * otherwise an interrupt request may occur
 	 */
 	rst_status = REG_READ(MC_RGM_FES);
-	if (rst_status != 0U) {
+	/* ZENO: MCUboot must not clear this, so the application can read the reset cause */
+	if (!IS_ENABLED(CONFIG_MCUBOOT) && (rst_status != 0U)) {
 		err = mc_rgm_clear_reset_status(MC_RGM_FES);
 		if (err) {
 			return err;
@@ -127,9 +128,12 @@ static int mc_rgm_init(const struct device *dev)
 	}
 
 	/* Clear destructive reset status to avoid persisting it across resets */
-	err = mc_rgm_clear_reset_status(MC_RGM_DES);
-	if (err) {
-		return err;
+	/* ZENO: as above, leave the cause for the application */
+	if (!IS_ENABLED(CONFIG_MCUBOOT)) {
+		err = mc_rgm_clear_reset_status(MC_RGM_DES);
+		if (err) {
+			return err;
+		}
 	}
 
 	return err;

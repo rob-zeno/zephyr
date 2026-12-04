@@ -126,7 +126,10 @@ static int pmc_init(const struct device *dev)
 	ARG_UNUSED(dev);
 
 	/* Clear Low Voltage Status flags after initial power ramp-up */
-	REG_WRITE(PMC_LVSC, 0xffffffffU);
+	/* ZENO: MCUboot leaves the supply flags for the application to read */
+	if (!IS_ENABLED(CONFIG_MCUBOOT)){
+		REG_WRITE(PMC_LVSC, 0xffffffffU);
+	}
 
 	/* Last Mile regulator initialization */
 	reg_val = PMC_CONFIG_LMEN(DT_INST_PROP(0, lm_reg)) |
