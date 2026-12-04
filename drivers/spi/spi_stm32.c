@@ -2528,7 +2528,9 @@ static int transceive_dma(const struct device *dev,
 				now = k_uptime_get();
 				if ( now - start_to > CONFIG_SPI_STM32_BUSY_FLAG_TIMEOUT )
 				{
-					LOG_ERR( "stm32: timeout waiting for TXC" );
+					LOG_ERR( "stm32: timeout waiting for TXC: SR=%08x CR1=%08x CR2=%08x CFG1=%08x len=%u",
+						(unsigned int)spi->SR, (unsigned int)spi->CR1, (unsigned int)spi->CR2,
+						(unsigned int)spi->CFG1, (unsigned int)dma_len );
 					stm32_spi_txc_timeouts++;
 					break;
 				}
