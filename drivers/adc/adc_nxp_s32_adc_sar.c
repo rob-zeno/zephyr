@@ -424,6 +424,15 @@ static void adc_nxp_s32_isr(const struct device *dev)
 #define ADC_NXP_S32_RESOLUTION_CFG(n)
 #endif
 
+#if FEATURE_ADC_HAS_CONVERSION_TIMING
+#define ADC_NXP_S32_SAMPLE_TIME_CFG(n)						\
+	.SampleTimeArr = {							\
+		[0 ... ADC_SAR_IP_NUM_GROUP_CHAN - 1] = DT_INST_PROP(n, sample_time) \
+	},
+#else
+#define ADC_NXP_S32_SAMPLE_TIME_CFG(n)
+#endif
+
 #define ADC_NXP_S32_INIT_DEVICE(n)						\
 	ADC_NXP_S32_DRIVER_API(n)						\
 	ADC_NXP_S32_CALLBACK_DEFINE(n)						\
@@ -435,6 +444,7 @@ static void adc_nxp_s32_isr(const struct device *dev)
 		.ConvMode = ADC_SAR_IP_CONV_MODE_ONESHOT,			\
 		ADC_NXP_S32_RESOLUTION_CFG(n)					\
 		ADC_NXP_S32_HIGH_SPEED_CFG(n)					\
+		ADC_NXP_S32_SAMPLE_TIME_CFG(n)					\
 		.EndOfNormalChainNotification =					\
 				adc_nxp_s32_normal_endchain_callback##n,	\
 		.EndOfConvNotification =					\

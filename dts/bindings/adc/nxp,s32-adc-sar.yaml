@@ -32,6 +32,14 @@ properties:
     type: boolean
     description: Use high speed during conversion, calibration.
 
+  sample-time:
+    type: int
+    default: 0
+    description: |
+      Input sampling time in ADC clock cycles, applied to every channel
+      group (SampleTimeArr). The default 0 keeps the previous behaviour;
+      22 is the NXP RTD default (ADC_SAR_IP_DEF_SAMPLE_TIME).
+
   callback-select:
     type: string
     default: "normal-end-conversion"
