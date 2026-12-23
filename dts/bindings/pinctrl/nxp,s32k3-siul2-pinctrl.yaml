@@ -113,3 +113,11 @@ child-binding:
         description: |
           Drive strength enable.
           See the SoC reference manual for applicability of this setting.
+
+      nxp,adc-interleave:
+        type: int
+        default: 0
+        description: |
+          DCM_GPR DCMRWF4 MUX_MODE_EN_ADCn_Sx mask selecting which ADC
+          instance sees a pad shared by several ADC instances (for example
+          0x2 for ADC0_S8). 0 leaves DCMRWF4 untouched.
