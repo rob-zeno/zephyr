@@ -19,6 +19,10 @@
 #include <S32K312.h>
 #endif
 
+#if CONFIG_SOC_S32K324
+#include <S32K324.h>
+#endif
+
 #include <core_cm7.h>
 
 #if defined(CONFIG_CMSIS_RTOS_V2)
