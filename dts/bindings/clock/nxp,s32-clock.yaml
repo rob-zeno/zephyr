@@ -14,5 +14,26 @@ properties:
   "#clock-cells":
     const: 1
 
+child-binding:
+  description: |
+    Optional override of one clock in the clock configuration that is compiled
+    into the HAL. The node name selects the clock. Currently "flexcana" and
+    "flexcanb" are supported, on S32K312 and S32K344 only. A property that is
+    left out keeps the value from the HAL's configuration for that SoC.
+
+  properties:
+    clock-source:
+      type: string
+      enum:
+        - "firc"
+        - "fxosc"
+        - "aips-plat"
+      description: Input of the clock's source multiplexer.
+
+    clock-divider:
+      type: int
+      enum: [1, 2, 3, 4]
+      description: Divider applied after the source multiplexer.
+
 clock-cells:
   - name
