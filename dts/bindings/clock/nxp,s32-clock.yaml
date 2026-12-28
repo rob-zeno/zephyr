@@ -18,8 +18,9 @@ child-binding:
   description: |
     Optional override of one clock in the clock configuration that is compiled
     into the HAL. The node name selects the clock. Currently "flexcana" and
-    "flexcanb" are supported, on S32K312 and S32K344 only. A property that is
-    left out keeps the value from the HAL's configuration for that SoC.
+    "flexcanb" are supported, on S32K312, S32K324 and S32K344 only. A
+    property that is left out keeps the value from the HAL's configuration
+    for that SoC.
 
   properties:
     clock-source:
