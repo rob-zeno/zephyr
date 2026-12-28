@@ -51,14 +51,16 @@
 
 		itcm: memory@0 {
 			compatible = "zephyr,memory-region", "arm,itcm";
-			reg = <0x00000000 DT_SIZE_K(64)>;
+			/* 32 KB per core on S32K324 (RM Table 30) */
+			reg = <0x00000000 DT_SIZE_K(32)>;
 			zephyr,memory-region = "ITCM";
 			zephyr,memory-attr = <DT_MEM_ARM(ATTR_MPU_FLASH)>;
 		};
 
 		dtcm: memory@20000000 {
 			compatible = "zephyr,memory-region", "arm,dtcm";
-			reg = <0x20000000 DT_SIZE_K(128)>;
+			/* 64 KB per core on S32K324 (RM Table 30) */
+			reg = <0x20000000 DT_SIZE_K(64)>;
 			zephyr,memory-region = "DTCM";
 			zephyr,memory-attr = <DT_MEM_ARM(ATTR_MPU_RAM)>;
 		};
