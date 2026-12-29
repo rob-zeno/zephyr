@@ -58,6 +58,7 @@
 		.inst = NXP_SIUL2_PINMUX_GET_IMCR_SIUL2_IDX(value),                                \
 		.idx = NXP_SIUL2_PINMUX_GET_IMCR_IDX(value),                                       \
 		.val = SIUL2_IMCR_SSS(NXP_SIUL2_PINMUX_GET_IMCR_SSS(value)),                       \
-	}
+	},                                                                                         \
+	.adc_interleave = DT_PROP_OR(group, nxp_adc_interleave, 0)
 
 #endif /* ZEPHYR_SOC_NXP_S32_S32K3_PINCTRL_SOC_H_ */

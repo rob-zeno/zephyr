@@ -12,6 +12,13 @@
 /* SIUL2 Input Multiplexed Signal Configuration Register */
 #define SIUL2_IMCR(n) (0xa40 + 0x4 * (n))
 
+/* S32K3 DCM_GPR DCMRWF4: ADC interleave select for pads shared by ADC instances */
+#define DCM_GPR_NODE DT_NODELABEL(dcm_gpr)
+#if DT_NODE_EXISTS(DCM_GPR_NODE)
+#define DCM_GPR_BASE      DT_REG_ADDR(DCM_GPR_NODE)
+#define DCM_GPR_DCMRWF4_OFFSET 0x60CU
+#endif
+
 #define SIUL2_MSCR_MAX_IDX 512U
 #define SIUL2_IMCR_MAX_IDX 512U
 
@@ -49,6 +56,16 @@ static void pinctrl_configure_pin(const pinctrl_soc_pin_t *pin)
 		__ASSERT_NO_MSG(pin->imcr.idx < SIUL2_IMCR_MAX_IDX);
 		sys_write32(pin->imcr.val, (base + SIUL2_IMCR(pin->imcr.idx)));
 	}
+
+#if DT_NODE_EXISTS(DCM_GPR_NODE)
+	/* set the pad's ADC interleave bit, leaving other bits unchanged */
+	if (pin->adc_interleave != 0) {
+		uint32_t dcmrwf4 = sys_read32(DCM_GPR_BASE + DCM_GPR_DCMRWF4_OFFSET);
+
+		dcmrwf4 |= pin->adc_interleave;
+		sys_write32(dcmrwf4, DCM_GPR_BASE + DCM_GPR_DCMRWF4_OFFSET);
+	}
+#endif
 }
 
 int pinctrl_configure_pins(const pinctrl_soc_pin_t *pins, uint8_t pin_cnt, uintptr_t reg)

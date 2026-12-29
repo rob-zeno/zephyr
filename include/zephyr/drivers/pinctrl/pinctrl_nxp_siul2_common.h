@@ -22,6 +22,8 @@ struct pinctrl_soc_reg {
 typedef struct {
 	struct pinctrl_soc_reg mscr;
 	struct pinctrl_soc_reg imcr;
+	/* S32K3 DCM_GPR DCMRWF4 ADC interleave mask, 0 = none */
+	uint32_t adc_interleave;
 } pinctrl_soc_pin_t;
 
 /**

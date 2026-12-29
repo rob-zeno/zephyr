@@ -25,6 +25,9 @@ static struct arm_mpu_region mpu_regions[] = {
 #if CONFIG_SRAM_SIZE == 96
 	/* ZENO: 128K region with the top two 16K subregions off = 96K */
 	MPU_REGION_ENTRY("SRAM", CONFIG_SRAM_BASE_ADDRESS, REGION_RAM_ATTR(REGION_SRAM_SIZE | (0xC0 << MPU_RASR_SRD_Pos))),
+#elif CONFIG_SRAM_SIZE == 320
+	/* 512K region with the top three 64K subregions off = 320K */
+	MPU_REGION_ENTRY("SRAM", CONFIG_SRAM_BASE_ADDRESS, REGION_RAM_ATTR(REGION_SRAM_SIZE | (0xE0 << MPU_RASR_SRD_Pos))),
 #else
 	/* Keep before CODE region so it can be overlapped by SRAM CODE in non-XIP systems */
 	MPU_REGION_ENTRY("SRAM", CONFIG_SRAM_BASE_ADDRESS, REGION_RAM_ATTR(REGION_SRAM_SIZE)),
